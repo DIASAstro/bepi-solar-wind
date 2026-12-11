@@ -1,6 +1,4 @@
-Download MESSENGER region observation maps from [Hollman et al. (2026)](https://github.com/daraghhollman/bepi-region-prediction/tree/main).
-
-```shell
-mkdir resources
-curl -L https://github.com/daraghhollman/bepi-region-prediction/releases/download/v1.1.0/region_probability_maps.nc > resources/region_probability_maps.nc
-```
+Scripts and tools to explore BepiColombo's potential for Solar wind science.
+Including:
+- Identifying intervals of time BepiColombo is expected to observe the solar wind.
+- Conjuctions with Mercury and other spacecraft in the inner heliosphere.
