@@ -1,0 +1,31 @@
+name: Get Mio Solar Wind Intervals
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Sync environment
+        run: uv sync --frozen
+
+      - name: Run notebook
+        run: uv run jupyter nbconvert --to notebook --execute examples/get-mio-solar-wind-intervals.ipynb --output-dir=/tmp
+
+      - name: Upload dataset
+        uses: actions/upload-artifact@v7
+        with:
+          name: mio-solar-wind-intervals
+          path: resources/mio-solar-wind-intervals.csv
+          if-no-files-found: error
+          retention-days: 90

@@ -8,6 +8,7 @@ dependencies = [
     "hermpy>=0.3.0",
     "ipykernel>=7.4.0",
     "matplotlib>=3.11.2",
+    "nbconvert>=7.18.0",
     "sunpy[all]>=8.0.1",
     "xarray>=2026.12.0",
 ]
